@@ -66,9 +66,15 @@ body.sealed{overflow:hidden}
 @keyframes leafout{from{opacity:0;transform:scale(.25) rotate(-16deg)}to{opacity:.92;transform:none}}
 @keyframes bloom{from{opacity:0;transform:scale(.3) rotate(-50deg)}to{opacity:.9;transform:none}}
 .inner{position:relative;z-index:2;text-align:center}
-.shimmer{background:linear-gradient(100deg,var(--gold) 0%,var(--gold) 36%,var(--gold-lit) 47%,#FFF3D4 51%,var(--gold-lit) 55%,var(--gold) 66%,var(--gold) 100%);
-  background-size:280% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:sweep 6.5s ease-in-out 1.2s infinite}
-@keyframes sweep{0%,18%{background-position:150% 0}52%,100%{background-position:-50% 0}}
+/* The names are painted in a real colour. The sheen is a separate copy layered on top,
+   so if the browser drops that layer the words are still there. */
+.shimmer{position:relative;color:var(--gold)}
+.shimmer::after{content:attr(data-text);position:absolute;left:0;right:0;top:0;pointer-events:none;
+  background-image:linear-gradient(100deg,transparent 42%,rgba(255,246,222,.5) 48%,#FFFBEF 51%,rgba(255,246,222,.5) 54%,transparent 60%);
+  background-size:260% 100%;background-repeat:no-repeat;
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  animation:sweep 6.5s ease-in-out 1.2s infinite}
+@keyframes sweep{0%,18%{background-position:150% 0}52%,100%{background-position:-60% 0}}
 .eyebrow{font-family:var(--body);font-size:11px;letter-spacing:.42em;text-indent:.42em;text-transform:uppercase;color:var(--ink-soft)}
 /* botanical sprig divider between parts */
 .sprig{display:block;width:min(320px,82%);height:auto;margin:clamp(26px,5.5vw,40px) auto clamp(22px,4.5vw,32px)}
@@ -124,7 +130,7 @@ body.sealed{overflow:hidden}
 .hem{animation:open 1.8s ease forwards}.stem,.twig{stroke-dashoffset:0}.lf,.bud{opacity:.9}.topin{opacity:1}</style></noscript>
 
 <div class="gate" id="gate">
-  <p class="kicker">Reception</p>
+  <p class="kicker">Reception of</p>
   <p class="pair">Rashed &amp; Kuasha</p>
   <div class="env" id="env">
     <div class="back"></div>
@@ -259,8 +265,8 @@ h1{font-family:var(--script);font-size:clamp(42px,11.5vw,80px);line-height:1.1;m
   <div class="inner">
     <p class="date-top">09 . 01 . 2027</p>
     <p class="eyebrow" style="margin-top:12px">Reception of</p>
-    <h1 class="shimmer">Rashed &amp; Kuasha</h1>
-    <p class="invit shimmer">Invitation</p>
+    <h1 data-text="Rashed &amp; Kuasha" class="shimmer">Rashed &amp; Kuasha</h1>
+    <p data-text="Invitation" class="invit shimmer">Invitation</p>
   </div>
 
   <svg class="sprig reveal" viewBox="0 0 320 44" aria-hidden="true">
@@ -286,10 +292,10 @@ h1{font-family:var(--script);font-size:clamp(42px,11.5vw,80px);line-height:1.1;m
   <div class="inner reveal">
     <p class="salam">Assalamu Alaikum</p>
     <p class="lead">Both families joyfully request the honour of your esteemed presence and your abiding duas at the Walima Reception of</p>
-    <h2 class="name shimmer">Rashed Khan</h2>
+    <h2 data-text="Rashed Khan" class="name shimmer">Rashed Khan</h2>
     <p class="parents">Son of Emdadul Haque Khan &amp; Khaleda Yeasmin</p>
     <p class="with">With</p>
-    <h2 class="name shimmer">Fauzia Fareha Kuasha</h2>
+    <h2 data-text="Fauzia Fareha Kuasha" class="name shimmer">Fauzia Fareha Kuasha</h2>
     <p class="parents">Daughter of Md Borhan Uddin Sarkar &amp; Helena Akter</p>
   </div>
 
@@ -451,7 +457,7 @@ h1{font-family:var(--script);font-size:clamp(42px,11.5vw,80px);line-height:1.1;m
   border-radius:3px;background:rgba(255,255,255,.5);color:var(--ink-soft);font-size:16px;line-height:1;cursor:pointer}
 .sheet .close:hover{background:rgba(232,196,115,.45)}
 .mapbox{position:relative;margin:14px 0 4px;border:1px solid rgba(181,135,60,.55);border-radius:3px;overflow:hidden;background:#F3E6CE}
-.mapbox iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#F3E6CE}
+.mapbox iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:transparent}
 /* drawn stand-in, shown where an embedded map cannot load */
 .pinwrap{position:relative;height:clamp(210px,40vh,300px);display:grid;place-items:center}
 .pinwrap svg{width:100%;height:100%}
@@ -460,6 +466,8 @@ h1{font-family:var(--script);font-size:clamp(42px,11.5vw,80px);line-height:1.1;m
 .pinwrap .pin{transform-box:fill-box;transform-origin:50% 100%;animation:drop .8s cubic-bezier(.3,1.5,.5,1) .2s backwards}
 @keyframes drop{from{opacity:0;transform:translateY(-34px) scale(.7)}}
 .pinwrap .ping{transform-box:fill-box;transform-origin:center;animation:ping 2.4s ease-out 1s infinite}
+.mapnote{display:none;font-size:11px;line-height:1.5;letter-spacing:.05em;color:var(--ink-soft);margin-top:10px;max-width:38ch;margin-left:auto;margin-right:auto}
+.sheet-card.nomap .mapnote{display:block}
 @keyframes ping{0%{opacity:.7;transform:scale(.4)}100%{opacity:0;transform:scale(1.6)}}
 .sheet .actions{margin-top:14px}
 </style>
@@ -484,6 +492,7 @@ h1{font-family:var(--script);font-size:clamp(42px,11.5vw,80px);line-height:1.1;m
         </svg>
       </div>
     </div>
+    <p class="mapnote">This is a sketch of the junction. The live map can&rsquo;t load inside a preview pane &mdash; open it in Google Maps for directions.</p>
     <div class="actions">
       <a class="btn map" href="https://www.google.com/maps/search/?api=1&amp;query=Planet+Community+Center+and+Shopping+Complex%2C+Notun+Bus+Stand%2C+Madaripur" target="_blank" rel="noopener">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.4 7-11a7 7 0 1 0-14 0c0 4.6 7 11 7 11Z"></path><circle cx="12" cy="10" r="2.6"></circle></svg>
@@ -532,15 +541,30 @@ h1{font-family:var(--script);font-size:clamp(42px,11.5vw,80px);line-height:1.1;m
   function open(){
     if(!loaded){
       loaded=true;
-      var framed=false; try{framed=window.self!==window.top;}catch(e){framed=true;}
-      if(!framed){
-        var f=document.createElement('iframe'),ok=false;
-        f.src=MAPSRC;f.title='Map of Planet Community Center, Madaripur';
-        f.referrerPolicy='no-referrer-when-downgrade';
-        f.addEventListener('load',function(){ok=true;});
-        box.appendChild(f);
-        setTimeout(function(){if(!ok&&f.parentNode)f.parentNode.removeChild(f);},5000);
+      var card=sheet.querySelector('.sheet-card');
+      /* Always try the real map. The drawn junction stays underneath, and we only fall
+         back to it once we can tell the map did not actually arrive. A frame that was
+         refused stays same-origin and readable; a map that loaded is cross-origin and
+         throws when touched, which is how we tell them apart. */
+      var f=document.createElement('iframe'),loadedOnce=false;
+      f.src=MAPSRC;f.title='Map of Planet Community Center, Madaripur';
+      f.referrerPolicy='no-referrer-when-downgrade';
+      f.addEventListener('load',function(){loadedOnce=true;check(900);});
+      function fallback(){
+        if(f.parentNode)f.parentNode.removeChild(f);
+        if(card)card.classList.add('nomap');
       }
+      function arrived(){
+        try{
+          var d=f.contentWindow.document;          /* readable means it never left about:blank */
+          return !!(d&&d.location&&d.location.href&&d.location.href.indexOf('about:')!==0);
+        }catch(e){return true;}                     /* cross-origin: the map is really there */
+      }
+      function check(delay){
+        setTimeout(function(){ if(!arrived())fallback(); },delay);
+      }
+      box.appendChild(f);
+      setTimeout(function(){ if(!loadedOnce||!arrived())fallback(); },4500);
     }
     sheet.setAttribute('data-open','');close.focus();
   }
