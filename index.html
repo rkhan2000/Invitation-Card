@@ -4,23 +4,23 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>You are cordially invited &mdash; Rashed &amp; Fareha</title>
-<meta name="claude:search" content="An animated digital wedding reception invitation for Rashed Khan and Fauzia Fareha Kuasha, Saturday 9 January 2027 at 1:00 pm, Planet Community Center, Notun Bus Stand, Madaripur. One continuous champagne and gold card with a nakshi kantha stitched frame, vines that grow into the four corners, botanical dividers and a directions link to the venue. Also called an e-invite, nemontonno card, or online biye invitation.">
-<meta name="description" content="You are cordially invited! Reception of Rashed &amp; Fareha, Saturday 9 January 2027 at 1:00 pm, Planet Community Center, Notun Bus Stand, Madaripur.">
+<meta name="claude:search" content="An animated digital wedding reception invitation for Rashed Khan and Fauzia Fareha Kuasha, Saturday 9 January 2027 at 1:00 pm, Madaripur Government College Playground, Madaripur. One continuous champagne and gold card with a nakshi kantha stitched frame, vines that grow into the four corners, botanical dividers and a directions link to the venue. Also called an e-invite, nemontonno card, or online biye invitation.">
+<meta name="description" content="You are cordially invited! Reception of Rashed &amp; Fareha, Saturday 9 January 2027 at 1:00 pm, Madaripur Government College Playground, Madaripur.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Rashed &amp; Fareha">
 <meta property="og:title" content="You are cordially invited!">
-<meta property="og:description" content="Reception of Rashed &amp; Fareha &mdash; Saturday, 9 January 2027 at 1:00 pm, Planet Community Center, Madaripur. Tap to open your invitation.">
+<meta property="og:description" content="Reception of Rashed &amp; Fareha &mdash; Saturday, 9 January 2027 at 1:00 pm, Madaripur Government College Playground. Tap to open your invitation.">
 <meta property="og:url" content="https://rkhan2000.github.io/Invitation-Card/">
 <meta property="og:image" content="https://rkhan2000.github.io/Invitation-Card/preview.jpg">
 <meta property="og:image:secure_url" content="https://rkhan2000.github.io/Invitation-Card/preview.jpg">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="A sealed envelope beside the words Reception of Rashed and Fareha, Saturday 9 January 2027 at 1:00 pm, Planet Community Center, Madaripur.">
+<meta property="og:image:alt" content="A sealed envelope beside the words Reception of Rashed and Fareha, Saturday 9 January 2027 at 1:00 pm, Madaripur Government College Playground, Madaripur.">
 <meta property="og:locale" content="en_GB">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="You are cordially invited!">
-<meta name="twitter:description" content="Reception of Rashed &amp; Fareha &mdash; Saturday, 9 January 2027 at 1:00 pm, Planet Community Center, Madaripur.">
+<meta name="twitter:description" content="Reception of Rashed &amp; Fareha &mdash; Saturday, 9 January 2027 at 1:00 pm, Madaripur Government College Playground, Madaripur.">
 <meta name="twitter:image" content="https://rkhan2000.github.io/Invitation-Card/preview.jpg">
 <meta name="theme-color" content="#E0CAA2">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -48,6 +48,26 @@ a{color:inherit}
 
 <style>
 /* the one card, its stitched frame, and the vines that grow into its corners */
+/* Bangladeshi winter: not snow but fog. Slow bands of haze cross the page,
+   with a cold cast at the top edge, the way a January morning in Madaripur looks
+   before the sun burns through. */
+.mist{position:fixed;inset:-12% -25%;pointer-events:none;z-index:0;overflow:hidden}
+.mist b{position:absolute;display:block;border-radius:50%;
+  background:radial-gradient(closest-side,rgba(255,253,247,.62),rgba(255,253,247,0));
+  filter:blur(8px)}
+.mist .m1{width:72%;height:34%;left:-28%;top:8%;opacity:.55;animation:haze 96s linear infinite}
+.mist .m2{width:88%;height:27%;left:-38%;top:40%;opacity:.44;animation:haze 142s linear infinite}
+.mist .m3{width:62%;height:22%;left:-24%;top:66%;opacity:.5;animation:haze 78s linear infinite}
+.mist .m4{width:78%;height:30%;left:-30%;top:86%;opacity:.38;animation:haze 118s linear infinite}
+@keyframes haze{from{transform:translateX(0)}to{transform:translateX(175%)}}
+/* a second veil in front of the card: fog sits between you and the thing you are reading */
+.mist.veil{z-index:3}
+.mist.veil b{background:radial-gradient(closest-side,rgba(255,254,250,.5),rgba(255,254,250,0));filter:blur(22px)}
+.mist.veil .m1{width:96%;height:26%;left:-40%;top:16%;opacity:.5;animation-duration:116s}
+.mist.veil .m2{width:84%;height:20%;left:-34%;top:52%;opacity:.42;animation-duration:88s}
+.mist.veil .m3{width:92%;height:23%;left:-38%;top:78%;opacity:.46;animation-duration:150s}
+.dawn{position:fixed;inset:0;pointer-events:none;z-index:0;
+  background:linear-gradient(180deg,rgba(222,231,238,.34) 0%,rgba(226,234,239,.12) 26%,rgba(226,234,239,0) 48%)}
 #petals{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
 #rain{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:45;opacity:0;transition:opacity .4s}
 #rain.on{opacity:1}
@@ -110,6 +130,8 @@ body.sealed{overflow:hidden}
   padding:20px;text-align:center;background:radial-gradient(120% 80% at 50% 36%,#EFDCBB 0%,#E0CAA2 58%,#D3B98C 100%);
   transition:opacity .7s ease,visibility .7s}
 .gate[data-done]{opacity:0;visibility:hidden;pointer-events:none}
+.gate .mist{inset:-10% -20%;z-index:0}
+.gate>*:not(.mist){position:relative;z-index:1}
 .gate .kicker{font-size:11px;letter-spacing:.44em;text-indent:.44em;text-transform:uppercase;color:#6B5B45;animation:fadeup .9s .2s backwards}
 .gate .pair{font-family:var(--script);font-size:clamp(34px,9vw,58px);line-height:1.1;color:#7A5A22;animation:fadeup 1s .35s backwards}
 @keyframes fadeup{from{opacity:0;transform:translateY(14px)}}
@@ -148,6 +170,7 @@ body.sealed{overflow:hidden}
 .hem{animation:open 1.8s ease forwards}.stem,.twig{stroke-dashoffset:0}.lf,.bud{opacity:.9}.topin{opacity:1}</style></noscript>
 
 <div class="gate" id="gate">
+  <div class="mist" aria-hidden="true"><b class="m1"></b><b class="m2"></b><b class="m3"></b></div>
   <p class="kicker">Reception of</p>
   <p class="pair">Rashed &amp; Fareha</p>
   <div class="env" id="env">
@@ -172,6 +195,9 @@ body.sealed{overflow:hidden}
   <p class="hint">Touch the seal to open your invitation</p>
 </div>
 
+<div class="mist" aria-hidden="true"><b class="m1"></b><b class="m2"></b><b class="m3"></b><b class="m4"></b></div>
+<div class="mist veil" aria-hidden="true"><b class="m1"></b><b class="m2"></b><b class="m3"></b></div>
+<div class="dawn" aria-hidden="true"></div>
 <canvas id="petals" aria-hidden="true"></canvas>
 <canvas id="rain" aria-hidden="true"></canvas>
 
@@ -408,13 +434,14 @@ h1{font-family:var(--script);font-size:clamp(42px,11.5vw,80px);line-height:1.1;m
 @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-2px)}}
 .tel{font-variant-numeric:tabular-nums}
 .actions.phones{margin-top:8px}
+.coords{white-space:nowrap;font-variant-numeric:tabular-nums;letter-spacing:.04em}
 .note{font-size:11px;letter-spacing:.07em;color:var(--ink-soft);margin-top:12px;opacity:.9}
 </style>
 
   <div class="inner venue reveal">
     <p class="eyebrow">Venue</p>
-    <h3>Planet Community Center</h3>
-    <p class="addr">Notun Bus Stand, Madaripur</p>
+    <h3>Madaripur Government College Playground</h3>
+    <p class="addr">Madaripur</p>
     <div class="actions">
       <button class="btn map" type="button" id="openmap">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.4 7-11a7 7 0 1 0-14 0c0 4.6 7 11 7 11Z"></path><circle cx="12" cy="10" r="2.6"></circle></svg>
@@ -431,7 +458,7 @@ h1{font-family:var(--script);font-size:clamp(42px,11.5vw,80px);line-height:1.1;m
         01918404448
       </a>
     </div>
-    <p class="note">Planet Community Center and Shopping Complex, Notun Bus Stand, Madaripur</p>
+    <p class="note"><span class="coords">23.1693&deg; N, 90.2026&deg; E</span></p>
   </div>
 
 <style>
@@ -493,11 +520,11 @@ h1{font-family:var(--script);font-size:clamp(42px,11.5vw,80px);line-height:1.1;m
 <div class="sheet" id="mapsheet" role="dialog" aria-modal="true" aria-labelledby="mapttl">
   <div class="sheet-card">
     <button class="close" type="button" id="closemap" aria-label="Close">&times;</button>
-    <h4 id="mapttl">Planet Community Center and Shopping Complex</h4>
-    <p class="sub">Notun Bus Stand, Madaripur</p>
+    <h4 id="mapttl">Madaripur Government College Playground</h4>
+    <p class="sub">Madaripur</p>
     <div class="mapbox" id="mapbox">
       <div class="pinwrap">
-        <svg viewBox="0 0 320 200" aria-label="The venue sits at Notun Bus Stand, Madaripur">
+        <svg viewBox="0 0 320 200" aria-label="The venue is Madaripur Government College Playground">
           <path class="road" d="M-10 150h340"></path>
           <path class="road" d="M150 210V62c0-18 14-30 34-30h150"></path>
           <path class="road minor" d="M60 200V150M250 150v55M30 100h100"></path>
@@ -506,13 +533,13 @@ h1{font-family:var(--script);font-size:clamp(42px,11.5vw,80px);line-height:1.1;m
             <path d="M150 128s19-17.5 19-30a19 19 0 1 0-38 0c0 12.5 19 30 19 30Z" fill="#B5873C"></path>
             <circle cx="150" cy="97" r="6.4" fill="#FBF4E9"></circle>
           </g>
-          <text x="150" y="150" text-anchor="middle" font-family="Jost,system-ui" font-size="9" fill="#6B5B45" letter-spacing="1.6" dy="16">NOTUN BUS STAND</text>
+          <text x="150" y="150" text-anchor="middle" font-family="Jost,system-ui" font-size="9" fill="#6B5B45" letter-spacing="1.6" dy="16">COLLEGE PLAYGROUND</text>
         </svg>
       </div>
     </div>
     <p class="mapnote">This is a sketch of the junction. The live map can&rsquo;t load inside a preview pane &mdash; open it in Google Maps for directions.</p>
     <div class="actions">
-      <a class="btn map" href="https://www.google.com/maps/search/?api=1&amp;query=Planet+Community+Center+and+Shopping+Complex%2C+Notun+Bus+Stand%2C+Madaripur" target="_blank" rel="noopener">
+      <a class="btn map" href="https://www.google.com/maps/search/?api=1&amp;query=Madaripur+Government+College+Playground%2C+Madaripur" target="_blank" rel="noopener">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.4 7-11a7 7 0 1 0-14 0c0 4.6 7 11 7 11Z"></path><circle cx="12" cy="10" r="2.6"></circle></svg>
         Open in Google Maps
       </a>
@@ -542,7 +569,7 @@ h1{font-family:var(--script);font-size:clamp(42px,11.5vw,80px);line-height:1.1;m
   function frame(){
     x.clearRect(0,0,innerWidth,innerHeight);
     for(var i=0;i<P.length;i++){var p=P[i];
-      p.y+=p.v;p.d+=p.w;p.x+=Math.sin(p.d)*.42;p.r+=p.w*1.3;
+      p.y+=p.v;p.d+=p.w;p.x+=Math.sin(p.d)*.62;p.r+=p.w*1.2;
       if(p.y-p.s>innerHeight){p.y=-p.s*2;p.x=Math.random()*innerWidth;}
       leaf(p);}
     requestAnimationFrame(frame);
@@ -555,7 +582,7 @@ h1{font-family:var(--script);font-size:clamp(42px,11.5vw,80px);line-height:1.1;m
   var btn=document.getElementById('openmap'),sheet=document.getElementById('mapsheet'),
       close=document.getElementById('closemap'),box=document.getElementById('mapbox'),loaded=false;
   if(!btn||!sheet)return;
-  var MAPSRC='https://maps.google.com/maps?q=Planet%20Community%20Center%20and%20Shopping%20Complex%2C%20Notun%20Bus%20Stand%2C%20Madaripur&z=15&output=embed';
+  var MAPSRC='https://maps.google.com/maps?q=23.16927,90.20264&z=17&output=embed';
   function open(){
     if(!loaded){
       loaded=true;
@@ -565,7 +592,7 @@ h1{font-family:var(--script);font-size:clamp(42px,11.5vw,80px);line-height:1.1;m
          refused stays same-origin and readable; a map that loaded is cross-origin and
          throws when touched, which is how we tell them apart. */
       var f=document.createElement('iframe'),loadedOnce=false;
-      f.src=MAPSRC;f.title='Map of Planet Community Center, Madaripur';
+      f.src=MAPSRC;f.title='Map of Madaripur Government College Playground';
       f.referrerPolicy='no-referrer-when-downgrade';
       f.addEventListener('load',function(){loadedOnce=true;check(900);});
       function fallback(){
@@ -658,6 +685,7 @@ h1{font-family:var(--script);font-size:clamp(42px,11.5vw,80px);line-height:1.1;m
   });
   addEventListener('resize',function(){if(running)size();});
 })();
+
 
 /* the gate: break the seal, open the flap, hand the page over */
 (function(){
